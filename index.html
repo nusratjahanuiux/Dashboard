@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fa-solid fa-cube logo-icon"></i>
+                <span>Nexus<strong>CRM</strong></span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li class="active" data-target="dashboard-view"><i class="fa-solid fa-chart-pie"></i> Dashboard</li>
+            <li data-target="customers-view"><i class="fa-solid fa-users"></i> Customers</li>
+            <li><i class="fa-solid fa-filter"></i> Leads</li>
+            <li><i class="fa-solid fa-sack-dollar"></i> Sales</li>
+            <li><i class="fa-solid fa-user-group"></i> Team</li>
+            <li><i class="fa-solid fa-file-invoice-dollar"></i> Billing</li>
+            <li><i class="fa-solid fa-chart-line"></i> Analytics</li>
+            <li><i class="fa-solid fa-list-check"></i> Tasks</li>
+            <li><i class="fa-solid fa-headset"></i> Support</li>
+            <li><i class="fa-solid fa-file-contract"></i> Reports</li>
+            <li><i class="fa-solid fa-gear"></i> Settings</li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navbar -->
+        <header class="topbar">
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search customers, leads, or tasks...">
+            </div>
+            <div class="topbar-actions">
+                <button class="btn-primary"><i class="fa-solid fa-plus"></i> Quick Action</button>
+                <div class="icon-btn"><i class="fa-regular fa-bell"></i><span class="badge">3</span></div>
+                <div class="icon-btn"><i class="fa-regular fa-envelope"></i><span class="badge">5</span></div>
+                <div class="user-profile">
+                    <img src="https://i.pravatar.cc/150?img=11" alt="User Avatar">
+                    <div class="user-info">
+                        <span class="name">Sarah Jenkins</span>
+                        <span class="role">Admin</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Area -->
+        <div class="content-wrapper">
+
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view-section active">
+                <div class="page-header">
+                    <h2>Business Overview</h2>
+                    <p>Welcome back! Here is your summary for this month.</p>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="summary-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+                        <div class="stat-details">
+                            <h3>Total Customers</h3>
+                            <h2>12,450</h2>
+                            <span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +14.5%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fa-solid fa-repeat"></i></div>
+                        <div class="stat-details">
+                            <h3>Active Subs</h3>
+                            <h2>11,200</h2>
+                            <span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +8.2%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fa-solid fa-dollar-sign"></i></div>
+                        <div class="stat-details">
+                            <h3>Monthly MRR</h3>
+                            <h2>$845,200</h2>
+                            <span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +22.4%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="stat-details">
+                            <h3>New Leads</h3>
+                            <h2>842</h2>
+                            <span class="trend negative"><i class="fa-solid fa-arrow-trend-down"></i> -2.1%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red"><i class="fa-solid fa-list-check"></i></div>
+                        <div class="stat-details">
+                            <h3>Open Tasks</h3>
+                            <h2>156</h2>
+                            <span class="trend neutral"><i class="fa-solid fa-minus"></i> 0.0%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon teal"><i class="fa-solid fa-wave-square"></i></div>
+                        <div class="stat-details">
+                            <h3>Team Activity</h3>
+                            <h2>94%</h2>
+                            <span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +4.3%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics & Activity -->
+                <div class="dashboard-grid-bottom">
+                    <!-- Charts -->
+                    <div class="charts-container glass-card">
+                        <h3>Revenue Performance</h3>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                    <div class="charts-container glass-card">
+                        <h3>Sales by Plan</h3>
+                        <canvas id="salesChart"></canvas>
+                    </div>
+
+                    <!-- Activity Feed -->
+                    <div class="activity-feed glass-card">
+                        <h3>Recent Activity</h3>
+                        <ul class="feed-list">
+                            <li>
+                                <div class="feed-icon blue"><i class="fa-solid fa-user-plus"></i></div>
+                                <div class="feed-info">
+                                    <p><strong>TechCorp</strong> became a new customer.</p>
+                                    <span>2 mins ago</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="feed-icon green"><i class="fa-solid fa-check-double"></i></div>
+                                <div class="feed-info">
+                                    <p><strong>Globex Inc.</strong> renewed Enterprise plan.</p>
+                                    <span>1 hour ago</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="feed-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                <div class="feed-info">
+                                    <p>Invoice #4928 failed for <strong>Stark Ind.</strong></p>
+                                    <span>3 hours ago</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="feed-icon orange"><i class="fa-solid fa-user-shield"></i></div>
+                                <div class="feed-info">
+                                    <p>Permissions updated for <strong>Mark D.</strong></p>
+                                    <span>5 hours ago</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CRM / Customers View -->
+            <section id="customers-view" class="view-section">
+                <div class="page-header flex-between">
+                    <div>
+                        <h2>Customer Management</h2>
+                        <p>View and manage your active client portfolio.</p>
+                    </div>
+                    <button class="btn-primary"><i class="fa-solid fa-plus"></i> Add Customer</button>
+                </div>
+
+                <div class="table-container glass-card">
+                    <div class="table-controls">
+                        <div class="search-bar table-search">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" placeholder="Search companies...">
+                        </div>
+                        <select class="filter-dropdown">
+                            <option>All Plans</option>
+                            <option>Enterprise</option>
+                            <option>Pro</option>
+                            <option>Basic</option>
+                        </select>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Company Name</th>
+                                <th>Contact</th>
+                                <th>Plan Type</th>
+                                <th>Status</th>
+                                <th>Renewal Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="company-cell"><img src="https://i.pravatar.cc/150?u=1"
+                                            class="company-logo">Acme Corp</div>
+                                </td>
+                                <td>john@acmecorp.com</td>
+                                <td><span class="badge-plan enterprise">Enterprise</span></td>
+                                <td><span class="status active">Active</span></td>
+                                <td>Oct 12, 2026</td>
+                                <td>
+                                    <button class="action-btn"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="action-btn delete"><i class="fa-solid fa-ban"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="company-cell"><img src="https://i.pravatar.cc/150?u=2"
+                                            class="company-logo">Globex Inc.</div>
+                                </td>
+                                <td>sarah@globex.io</td>
+                                <td><span class="badge-plan pro">Pro</span></td>
+                                <td><span class="status active">Active</span></td>
+                                <td>Nov 05, 2026</td>
+                                <td>
+                                    <button class="action-btn"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="action-btn delete"><i class="fa-solid fa-ban"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="company-cell"><img src="https://i.pravatar.cc/150?u=3"
+                                            class="company-logo">Initech</div>
+                                </td>
+                                <td>bill@initech.com</td>
+                                <td><span class="badge-plan basic">Basic</span></td>
+                                <td><span class="status warning">Past Due</span></td>
+                                <td>Sep 01, 2026</td>
+                                <td>
+                                    <button class="action-btn"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="action-btn delete"><i class="fa-solid fa-ban"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="company-cell"><img src="https://i.pravatar.cc/150?u=4"
+                                            class="company-logo">Soylent Corp</div>
+                                </td>
+                                <td>hr@soylent.net</td>
+                                <td><span class="badge-plan enterprise">Enterprise</span></td>
+                                <td><span class="status active">Active</span></td>
+                                <td>Dec 20, 2026</td>
+                                <td>
+                                    <button class="action-btn"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="action-btn delete"><i class="fa-solid fa-ban"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
