@@ -25,6 +25,11 @@
     box-sizing: border-box;
 }
 
+html {
+    min-height: 100%;
+    background-color: var(--bg-main);
+}
+
 body {
     font-family: var(--font-family);
     background-color: var(--bg-main);
@@ -411,8 +416,20 @@ p {
 }
 
 .charts-container {
+    min-width: 0;
+}
+
+.chart-box {
     position: relative;
-    height: 350px;
+    width: 100%;
+    height: 285px;
+    min-height: 220px;
+}
+
+.chart-box canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
 }
 
 /* --- Activity Feed --- */
@@ -598,8 +615,11 @@ p {
 }
 
 @media (max-width: 980px) {
+    html,
     body {
-        overflow: hidden;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
     }
 
     .menu-toggle {
@@ -626,6 +646,12 @@ p {
 
     .main-content {
         width: 100%;
+        overflow: visible;
+    }
+
+    .content-wrapper {
+        flex: none;
+        overflow: visible;
     }
 
     .topbar {
@@ -713,7 +739,11 @@ p {
     }
 
     .charts-container {
-        height: 300px;
+        padding: 1rem;
+    }
+
+    .chart-box {
+        height: 280px;
     }
 
     .table-controls {
@@ -787,7 +817,11 @@ p {
     }
 
     .charts-container {
-        height: 260px;
+        padding: 0.9rem;
+    }
+
+    .chart-box {
+        height: 250px;
     }
 
     .feed-list li {
