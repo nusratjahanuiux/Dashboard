@@ -3,6 +3,34 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Navigation Logic ---
     const navItems = document.querySelectorAll('.nav-links li');
     const views = document.querySelectorAll('.view-section');
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const sidebar = document.querySelector('.sidebar');
+
+    const closeMobileMenu = () => {
+        sidebar?.classList.remove('active');
+        document.body.classList.remove('nav-open');
+        mobileToggle?.setAttribute('aria-expanded', 'false');
+    };
+
+    mobileToggle?.setAttribute('aria-label', 'Open navigation menu');
+    mobileToggle?.setAttribute('aria-expanded', 'false');
+
+    mobileToggle?.addEventListener('click', () => {
+        const isOpen = sidebar?.classList.toggle('active');
+        document.body.classList.toggle('nav-open', Boolean(isOpen));
+        mobileToggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!document.body.classList.contains('nav-open')) return;
+        if (sidebar?.contains(event.target) || mobileToggle?.contains(event.target)) return;
+
+        closeMobileMenu();
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 980) closeMobileMenu();
+    });
 
     navItems.forEach(item => {
         item.addEventListener('click', () => {
@@ -20,6 +48,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (targetView) {
                 targetView.classList.add('active');
             }
+
+            closeMobileMenu();
         });
     });
 
@@ -83,6 +113,12 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         options: commonOptions
     });
+
+
+
+
+
+
 
     // 2. Sales Bar Chart (Plans)
     const ctxSales = document.getElementById('salesChart').getContext('2d');
